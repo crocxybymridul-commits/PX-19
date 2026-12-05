@@ -2083,12 +2083,13 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await query.message.reply_text(f"❌ Could not generate the payment QR right now: {e}")
             return
 
-        plan_text = (
-            f"✨ <b>{b_data[0]}</b>\\n💰 <b>Price: ₹{amount}</b>\\n\\n"
-            f"UPI : <code>{html.escape(upi)}</code>\\n"
-            f"NAME : <b>{html.escape(upi_name)}</b>\\n"
-            "Scan this QR to pay. The amount is already included in the QR."
-        )
+        payment_text = (
+    f"🛍️ PLAN : ✨ {plan_name}\n\n"
+    f"💰 Price: ₹{price}\n\n"
+    f"❇️ UPI : <code>{upi_id}</code>\n\n"
+    f"ORDER NO : <code>{order_no}</code>\n"
+    "Scan this QR to pay. The amount is already included in the QR."
+)
         kb = payment_menu(btn_id)
         try: await query.message.delete()
         except Exception: pass
